@@ -1,0 +1,11 @@
+﻿question,rag_token_precision,rag_token_recall,rag_token_f1,no_rag_token_precision,no_rag_token_recall,no_rag_token_f1
+How many inches of water per week do tomato plants need?,1.0,0.2143,0.3529,0.0,0.0,0.0
+How deep in inches should carrot seeds be planted?,0.0,0.0,0.0,0.0,0.0,0.0
+What soil texture and drainage does basil prefer?,1.0,0.0909,0.1667,0.0,0.0,0.0
+When should crisphead lettuce be harvested?,0.375,0.375,0.375,0.0,0.0,0.0
+How many inches of water per week do cucumber plants need?,1.0,0.2143,0.3529,0.0,0.0,0.0
+How deep in inches should pea seeds be planted?,0.0,0.0,0.0,0.0,0.0,0.0
+How deep in inches should bean seeds be planted?,0.5,0.1667,0.25,0.0,0.0,0.0
+How many days after sowing do radish roots generally mature?,1.0,0.2308,0.375,0.0,0.0,0.0
+What soil drainage conditions do pepper plants need?,1.0,0.4,0.5714,0.2,0.2,0.2
+How many weeks before the last spring frost should spinach seeds be planted?,0.5,0.1667,0.25,0.5,0.0833,0.1429

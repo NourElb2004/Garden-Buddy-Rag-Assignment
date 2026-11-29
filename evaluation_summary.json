@@ -1,0 +1,41 @@
+{
+  "judge_model": "GPT-6 (ChatGPT/Codex assistant)",
+  "with_rag": {
+    "relevance": 4.9,
+    "correctness": 3.6,
+    "completeness": 3.2,
+    "overall": 3.9,
+    "rating_counts": {
+      "Correct": 5,
+      "Partial": 3,
+      "Incorrect": 2
+    },
+    "judged_answers": 10,
+    "groundedness": 3.9
+  },
+  "without_rag": {
+    "relevance": 3.7,
+    "correctness": 1.4,
+    "completeness": 1.3,
+    "overall": 2.13,
+    "rating_counts": {
+      "Correct": 1,
+      "Partial": 0,
+      "Incorrect": 9
+    },
+    "judged_answers": 10,
+    "groundedness": null
+  },
+  "automatic_scores": {
+    "with_rag": {
+      "token_precision": 0.6375,
+      "token_recall": 0.1859,
+      "token_f1": 0.2694
+    },
+    "without_rag": {
+      "token_precision": 0.07,
+      "token_recall": 0.0283,
+      "token_f1": 0.0343
+    }
+  }
+}

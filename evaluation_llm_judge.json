@@ -1,0 +1,436 @@
+{
+  "judge_model": "GPT-6 (ChatGPT/Codex assistant)",
+  "judge_type": "Independent in-conversation LLM review of the saved Garden Buddy outputs",
+  "rubric": {
+    "relevance": "1-5: how directly the answer addresses the question",
+    "correctness": "1-5: factual agreement with the guide-based reference answer",
+    "completeness": "1-5: coverage of the important requested facts",
+    "groundedness": "1-5 for RAG only: support from the retrieved passages; null for no-RAG",
+    "overall": "Mean of relevance, correctness, and completeness; groundedness is reported separately",
+    "rating": "Correct, Partial, or Incorrect based on answer quality; RAG grounding is reported separately"
+  },
+  "ratings": [
+    {
+      "question": "How many inches of water per week do tomato plants need?",
+      "with_rag": {
+        "answer": "1-2 inches",
+        "relevance": 5,
+        "correctness": 5,
+        "completeness": 4,
+        "groundedness": 5,
+        "overall": 4.67,
+        "rating": "Correct",
+        "rationale": "Directly gives the guide's weekly range. The retrieved tomato page supports the amount; the answer omits the advice to water deeply and infrequently.",
+        "retrieved_passages": [
+          {
+            "file": "Asparagus_In_The_Garden.pdf",
+            "page": 1,
+            "text": "the first 2 years after planting, water 1-2 inches every other week in one application. Use drip irrigation if possible. Mulch around the plant with compost or grass clippings to conserve soil moisture and reduce weed growth. Reduce irrigation to every 3 weeks after year 3. Irrigate so that the water goes down to 3-4 feet in the soil. Fertilization: In early June or after harvest is over, fertilize with a"
+          },
+          {
+            "file": "Tomatoes_in_the_Garden.pdf",
+            "page": 2,
+            "text": "placed 2-3 inches above the plants, lit for 14-16 hours per day will ensure plants grow big and healthy. Water regularly and feed weekly with a half strength soluble complete fertilizer before planting into the garden. Transplants mature about 4 weeks before seeded tomatoes and are recommended for most areas of Utah. Planting and Spacing: Tomatoes should be transplanted when soils are warmer than 60°F or after all frost danger has past. Seed can be planted two weeks before the last frost. Plant 4-6 seeds ½ inch deep, and 18 inches apart in the row. After seedlings have two leaves, thin to 1-2 plants per clump. Transplants should be planted 2 feet apart in row, with rows 2-3 feet apart. Transplants that are stocky, dark green, have 5-7 leaves and are 6-10 inches tall grow most rapidly. Transplants with flowers or fruits establish slowly and yield poorly so re remove"
+          },
+          {
+            "file": "Tomatoes_in_the_Garden.pdf",
+            "page": 1,
+            "text": "Revised April 2020 Garden/2004-05pr Tomatoes in the Garden Dan Drost, Vegetable Specialist Summary Tomatoes grow best in sunny locations and in fertile, well drained soils. Incorporate organic matter and a complete fertilizer into the area before planting. Side dress with additional nitrogen fertilizer later in the season to help grow a large vine. Plant tomato seeds directly in the garden 10-14 days before the last frost date. In Utah, most gardeners transplant tomatoes through black plastic for earlier maturity. Use row covers or hot caps to protect the plants when transplanting before the frost-free period. Irrigation should be deep and infrequent. Plastic and organic mulches also help conserve water and reduce weeding, however, do not apply organic mulches until soils have warmed to 75°F. Control insect and diseases throughout the year. Harvest tomatoes when the fruits are fully colored but still firm. At the end of the season, gather all"
+          }
+        ]
+      },
+      "without_rag": {
+        "answer": "a quarter",
+        "relevance": 2,
+        "correctness": 1,
+        "completeness": 1,
+        "groundedness": null,
+        "overall": 1.33,
+        "rating": "Incorrect",
+        "rationale": "Does not provide a usable weekly watering amount or unit."
+      }
+    },
+    {
+      "question": "How deep in inches should carrot seeds be planted?",
+      "with_rag": {
+        "answer": "14-12",
+        "relevance": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "groundedness": 2,
+        "overall": 2.33,
+        "rating": "Incorrect",
+        "rationale": "It attempts to give the requested depth, but the fraction formatting is corrupted and the answer is not interpretable as a reliable measurement.",
+        "retrieved_passages": [
+          {
+            "file": "Carrots_in_the_Garden.pdf",
+            "page": 1,
+            "text": "the top 6 inches of soil. If you fertilize with compost, apply no more than 1 inch of well-composted organic matter per 100 square feet of garden area. Plants: Carrots are always grown from seed. Carrots can be sown after soils reach 40°F. Seeds germinate best at 55-65°F and require 14-21 days to emerge. Temperatures above 80°F reduce seed germination. Carrots grow best when temperatures do not exceed 75°F. Temperatures down to 32°F do not seriously damage plants. High summer temperatures reduce growth, decrease quality, and cause bitter or off-flavors to develop. Planting and Spacing: Seeds should be planted ¼ inch deep and thinned when plants have 3-4 true leaves. Crusting soils will limit seedling emergence and affect plant stands. Plant seeds on soil surface, then cover seed with compost or fine sand to help with stand establishment. Maintain a uniform and moist soil surface to ensure good plant stands."
+          },
+          {
+            "file": "Carrots_in_the_Garden.pdf",
+            "page": 1,
+            "text": "Plant seeds on soil surface, then cover seed with compost or fine sand to help with stand establishment. Maintain a uniform and moist soil surface to ensure good plant stands. Seeded carrots should be spaced 2-3 inches between plants in the row with rows 12-18 inches apart. Dense plantings will reduce weed pressure. Planting radishes with carrots helps minimize the crusting problem and identifies where the planted rows are. Some gardeners sow seeds in wide beds rather than rows. For season long production, plant carrots every 4 weeks through mid-summer. Water: Water carrots regularly. Water requirements depend on soil type. Use drip irrigation if possible. Avoid over-watering as hairy roots will form and forking will occur. Mulch around the plants to conserve soil moisture. Moisture fluctuations can cause root disorders, slow leaf development, and contribute to bitterness. Wet and dry periods favor root cracking. Fertilization: Apply ¼ cup of a"
+          },
+          {
+            "file": "Carrots_in_the_Garden.pdf",
+            "page": 1,
+            "text": "Revised April 2020 Carrots in the Garden Dan Drost, Vegetable Specialist Summary Carrots are cool season vegetables that prefer sunny locations and fertile, deep, well-drained soils. Incorporate plenty of organic matter and a complete fertilizer into the area before planting. Plant seeds ¼-½ inch deep. Thin seedling carrots to 3 inches apart in the row with rows 12-18 inches apart. Plant 2-3 weeks before the last frost. Carrots taste best when plants grow rapidly and mature before the heat of summer. Avoid water or fertilizer stress during growth. Irrigation should be frequent and uniform to ensure good growth. Control insect and diseases throughout the year. Harvest carrots when the leaves reach full size. Carrot Varieties There are many good carrot varieties for sale in local gardening outlets and through seed catalogs. Most grow well in Utah. Carrots come in a variety of root types, uses, shapes, and colors. Consult on-line"
+          }
+        ]
+      },
+      "without_rag": {
+        "answer": "ten inches",
+        "relevance": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "groundedness": null,
+        "overall": 2.33,
+        "rating": "Incorrect",
+        "rationale": "Directly answers the depth question but gives a value far outside the guide's quarter- to half-inch range."
+      }
+    },
+    {
+      "question": "What soil texture and drainage does basil prefer?",
+      "with_rag": {
+        "answer": "loamy",
+        "relevance": 5,
+        "correctness": 3,
+        "completeness": 2,
+        "groundedness": 5,
+        "overall": 3.33,
+        "rating": "Partial",
+        "rationale": "The texture is correct and supported by the retrieved basil guide, but the answer omits fertile, well-drained soil and organic matter.",
+        "retrieved_passages": [
+          {
+            "file": "Basil_in_the_Garden.pdf",
+            "page": 1,
+            "text": "top 6 inches of soil. If you fertilize with compost, apply no more than 1 inch of well-composted organic matter per 100 square feet of garden area. Plants: Basil can be grown from seed or transplants. Plant seeds or transplants after the last frost of the season. Basil seeds germinate best when soil temperatures are 75-85°F and take about 10-14 days to sprout. Transplants take 4-6 weeks to grow to size and should be planted after frosts in mid to late May. Planting and Spacing: Sow seeds 1/8 inch deep, cover lightly with soil, and water regularly so that the soil doesn’t dry out. Basil grown in full sun has more essential oils and better flavor than shade grown basil. After the seedlings emerge, thin to 3-4 inches apart leaving larger plants. Continue to thin the seedlings until the final plant stand is 12 inches apart. Thinned plants can be"
+          },
+          {
+            "file": "Basil_in_the_Garden.pdf",
+            "page": 1,
+            "text": "Revised May 2020 Basil in the Garden Lindsay Pearson and Dan Drost Summary Basil loves warm weather, lots of sun and plenty of moisture. It prefers nutrient-rich and well-drained soils. Before planting, amend the soil with compost and fertilizer and plant after the last frost. Plant the seeds 1/8 inch deep and thin to 3 to 4 inches apart after emergence. The plants germinate in 10-14 days. Irrigate basil with about 1½ inches of water per week. To maintain rapid leaf growth, sidedress with liquid fertilizer every 14 days. When the plants have 6 to 8 leaves, harvesting can begin; remove enough of the stem so that only 2 to 4 leaves remain. Basil Varieties Most varieties perform well in Utah so experiment with some of the following: Culinary Varieties: Piccolo verde fino, Red Rubin, Purple Ruffles, Lemon, Genoa Green, Napoletano, Greek, Lesbos, Ansi’, and Thai. Other Varieties: Cinnamon, Green"
+          },
+          {
+            "file": "Basil_in_the_Garden.pdf",
+            "page": 1,
+            "text": "Utah so experiment with some of the following: Culinary Varieties: Piccolo verde fino, Red Rubin, Purple Ruffles, Lemon, Genoa Green, Napoletano, Greek, Lesbos, Ansi’, and Thai. Other Varieties: Cinnamon, Green Ruffles, Italian Dwarf, Lemon Mrs. Burn’, Lettuce Leaf, Miniature, Mexican Spice, Sweet, and many others. How to Grow Soils: Basil prefers fertile, well-drained loamy soils rich in organic matter. Most soils in Utah are well suited for basil production. Choose sites that have good air circulation around the plants. Soil Preparation: Before planting, choose a site in your garden that receives full sun. Before planting, determine fertilizer needs with a soil test, then follow the recommendations given with the report. If fertilizer applications are warranted, work the fertilizer into the top 6 inches of soil. If you fertilize with compost, apply no more than 1 inch of well-composted organic matter per 100 square feet of garden area. Plants: Basil can"
+          }
+        ]
+      },
+      "without_rag": {
+        "answer": "sand",
+        "relevance": 4,
+        "correctness": 1,
+        "completeness": 1,
+        "groundedness": null,
+        "overall": 2.0,
+        "rating": "Incorrect",
+        "rationale": "Names a soil texture but conflicts with the guide's loamy-soil recommendation and omits drainage."
+      }
+    },
+    {
+      "question": "When should crisphead lettuce be harvested?",
+      "with_rag": {
+        "answer": "when the leaves or heads reach full size",
+        "relevance": 5,
+        "correctness": 3,
+        "completeness": 3,
+        "groundedness": 5,
+        "overall": 3.67,
+        "rating": "Partial",
+        "rationale": "The guide's general harvest advice supports full-size heads, but the specific crisphead cue is to harvest when heads are firm.",
+        "retrieved_passages": [
+          {
+            "file": "Lettuce_in_the_Garden.pdf",
+            "page": 2,
+            "text": "heads are firm. Butterhead and cos lettuce are harvested when heads are in the early heading stage. Leaf lettuce may be picked any time after leaves form, but before the seed stalk forms. Older leaves are often stripped off the plants first, allowing the young leaves to continue to grow. Lettuce can be stored for 1-2 weeks if refrigerated. Some gardeners grow lettuce hydoponically throughout the winter under artificial lights."
+          },
+          {
+            "file": "Lettuce_in_the_Garden.pdf",
+            "page": 1,
+            "text": "Revised April 2020 Summary Lettuce in the Garden Dan Drost – Vegetable Specialist Lettuce is a cool-season vegetable that prefers sunny locations and fertile, well-drained soil. Plant seeds ¼-½ inch deep, 2-3 weeks before the last frost. Final spacing for head lettuce should be 8-12 inches apart in the row with rows 12-18 inches apart. Lettuce tastes best when plants grow rapidly and mature before the heat of summer. Avoid water or fertilizer stress during growth. Control insect and diseases throughout the year. Harvest lettuce when the leaves or heads reach full size. Recommended Varieties Lettuce comes in a variety of head types, leaf colors and textures. Planting a range of different types makes salads more interesting. Varieties vary greatly in maturity, flavor, texture, and tolerance to garden conditions. There are many good varieties for sale in local gardening outlets and through seed catalogs. Most grow well in Utah. Here"
+          },
+          {
+            "file": "Lettuce_in_the_Garden.pdf",
+            "page": 2,
+            "text": "Planting and Spacing: Seeded or transplanted lettuce should be spaced 8-12 inches between plants in the row with 12-18 inches between rows in a location that will receive full sunlight. Dense plantings will reduce weed pressure. Lettuce grows best when temperatures do not exceed 75F. Temperatures down to 32F do not seriously damage young plants. Transplants should be planted near the last frost-free date for the growing area. Seeded lettuce may be planted 2-3 weeks earlier. High summer temperatures reduce growth, decrease quality, and cause bitter or off flavors to develop. For fall lettuce, select early maturing cultivars and plant 50-75 days before the anticipated maturity date. The maturity date should be about 1-2 weeks before the first fall frost. Plants can be left in the garden after light frosts. Water: Water lettuce regularly supplying 1-2 inches per week. Water requirements depend on soil type and temperatures. Use drip irrigation"
+          }
+        ]
+      },
+      "without_rag": {
+        "answer": "early spring",
+        "relevance": 2,
+        "correctness": 1,
+        "completeness": 1,
+        "groundedness": null,
+        "overall": 1.33,
+        "rating": "Incorrect",
+        "rationale": "Gives a season rather than the maturity cue for harvesting crisphead lettuce."
+      }
+    },
+    {
+      "question": "How many inches of water per week do cucumber plants need?",
+      "with_rag": {
+        "answer": "1-2 inches",
+        "relevance": 5,
+        "correctness": 5,
+        "completeness": 4,
+        "groundedness": 1,
+        "overall": 4.67,
+        "rating": "Correct",
+        "rationale": "The amount matches the reference, but none of the retrieved passages supplies the cucumber weekly amount; the displayed context does not ground this answer.",
+        "retrieved_passages": [
+          {
+            "file": "Cucumber_in_the_Garden.pdf",
+            "page": 1,
+            "text": "Revised April 2020 Summary Cucumber in the Garden Rick Heflebower and Dan Drost Vegetable Specialists C ucumbers grow best in sunny locations and in fertile, well drained soils. Incorporate organic matter and a complete fertilizer into the area before planting. Plant 4-6 cucumber seeds directly in the garden when soils are 65°F. Seeds should be planted 1 inch deep, 12-18 inches apart, in rows 4 feet apart. Thin after emergence to two plants per location. Transplant cucumber 2 feet apart through black plastic for early maturity. Use row covers or hot caps to protect the plants when planting before the frost-free period. After the vines develop runners, side dress with additional nitrogen fertilizer. Irrigation should be deep and frequent. Plastic and organic mulches help conserve water and reduce weeding; however, do not apply organic mulches until soils have warmed to 75°F. Control insects and diseases throughout the year. Harvest cucumbers"
+          },
+          {
+            "file": "Cucumber_in_the_Garden.pdf",
+            "page": 1,
+            "text": "with the report. If fertilizer applications are warranted, work the fertilizer into the top 6 inches of soil. If you fertilize with compost, apply no more than 1 inch of well-composted organic matter per 100 square feet of garden area. Plants: Cucumber can be grown from seed or transplants. Seed should be planted 1 inch deep. Transplants should have 2-3 mature leaves and a well-developed root system before moving into the garden. Allow 4-6 weeks to grow transplants. Seeds germinate in 5-10 days at temperatures between 65- 85°F. Transplants mature about 2 weeks before seeded cucumbers. Planting and Spacing: Cucumber should be planted when soils are 65°F or after all frost danger has past. Plant 4-6 seeds every 12-18 inches in rows 4 feet apart. After they have two leaves, thin to 2 plants per location. Transplants should be planted 2 feet apart in row, with rows 4 feet apart."
+          },
+          {
+            "file": "Asparagus_In_The_Garden.pdf",
+            "page": 1,
+            "text": "the first 2 years after planting, water 1-2 inches every other week in one application. Use drip irrigation if possible. Mulch around the plant with compost or grass clippings to conserve soil moisture and reduce weed growth. Reduce irrigation to every 3 weeks after year 3. Irrigate so that the water goes down to 3-4 feet in the soil. Fertilization: In early June or after harvest is over, fertilize with a"
+          }
+        ]
+      },
+      "without_rag": {
+        "answer": "a quarter",
+        "relevance": 2,
+        "correctness": 1,
+        "completeness": 1,
+        "groundedness": null,
+        "overall": 1.33,
+        "rating": "Incorrect",
+        "rationale": "Does not give a usable weekly watering amount or unit."
+      }
+    },
+    {
+      "question": "How deep in inches should pea seeds be planted?",
+      "with_rag": {
+        "answer": "12-1",
+        "relevance": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "groundedness": 2,
+        "overall": 2.33,
+        "rating": "Incorrect",
+        "rationale": "Attempts the requested measurement, but the fraction formatting is lost and the range is unclear.",
+        "retrieved_passages": [
+          {
+            "file": "Peas_in_the_Garden.pdf",
+            "page": 2,
+            "text": "in the spring. Seedling will emerge in 7-10 days when planted in soil of 55-65ºF. Peas do poorly when temperatures exceed 80ºF. Planting and Spacing: To plant 100 feet of row, you will need about 2-3 ounces of seed. Extra seed can be stored and used the next year. Plant seeds ½-1 inch deep, spaced 1-2 inches apart, in rows 12-24 inches apart. No thinning is necessary if plant stands are too thick. Plant garden and dry peas every 14-21 days until April 1 in warm regions and May 1 in cooler regions. Peas require 60-70 days to mature depending on variety. Snap peas generally produce pods over a longer time period so only one planting is necessary. Garden peas can be planted again around mid-August in Northern Utah and mid-September in warm areas of Southern Utah for fall production. Mulching the crop during the summer will improve soil water"
+          },
+          {
+            "file": "Peas_in_the_Garden.pdf",
+            "page": 1,
+            "text": "Revised February 2020 Peas in the Garden Dan Drost, Vegetable Specialist Summary Peas require full sun and fertile, well-drained soil for maximum yield. Incorporate plenty of organic matter and a complete fertilizer into the area before planting. When soils are above 40ºF, space rows 12-24 inches apart and plant seeds ½-1 inch deep and 1-2 inches apart in the row. Plant peas until April 1 in warm areas and until May 1 in the cooler areas of Utah. Peas require regular watering particularly at flowering, so maintain soils near field capacity during this time period. Hot temperatures and water stress will reduce yields and pod quality. Organic mulches help conserve water, supply extra nutrients, and reduce weeding. Control insects and diseases if they occur. Harvest snap peas when pods are plump and garden peas when the pods are full but before seeds mature. For dry peas wait until pods are"
+          },
+          {
+            "file": "Peas_in_the_Garden.pdf",
+            "page": 1,
+            "text": "Dry Pea Most garden pea varieties can be grown for dry seed production. How to Grow Soil: Peas will grow in all soil types that are rich in organic matter, well-drained, and fertile. Soil Preparation: Before planting, determine fertilizer needs with a soil test and then follow the recommendations given with the test report. If fertilizer applications are warranted, work the fertilizer into the top 6 inches of soil. If you fertilize with compost, apply no more than 1 inch of well-composted organic matter per 100 square feet of garden area. Plants: Peas are cool weather, frost tolerant vegetables that require soil and air temperatures to remain below 80ºF for best germination and plant growth. Start planting peas as soon as you can till the soil"
+          }
+        ]
+      },
+      "without_rag": {
+        "answer": "ten inches",
+        "relevance": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "groundedness": null,
+        "overall": 2.33,
+        "rating": "Incorrect",
+        "rationale": "Directly answers the depth question but is far deeper than the guide's half- to one-inch range."
+      }
+    },
+    {
+      "question": "How deep in inches should bean seeds be planted?",
+      "with_rag": {
+        "answer": "1 inch",
+        "relevance": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "groundedness": 5,
+        "overall": 5.0,
+        "rating": "Correct",
+        "rationale": "Concise, correct, and supported by the bean guide.",
+        "retrieved_passages": [
+          {
+            "file": "Beans_in_the_Garden.pdf",
+            "page": 2,
+            "text": "Plants: Beans are warm weather vegetables that require soil and air temperatures above 60ºF for best germination and plant growth. Start planting beans one week before the last frost-free date for your area. Seedlings will emerge in 7-10 days when planted in soil that has warmed to 65-85ºF. Planting and Spacing: To plant 100 feet of row, you will need about 3-4 ounces of seed. Extra seed can be stored and used the next year. Plant seeds 1 inch deep, spaced 2-3 inches apart, in rows 18-24 inches wide. No thinning is necessary if plant stands are too thick. Plant bush beans every 14-21 days until mid-July for continuous production throughout the growing season. Bush beans require 50-60 days to mature depending on variety. Pole beans generally produce pods over a very long time period so one or two plantings are necessary each year. Dry beans planted after July 1"
+          },
+          {
+            "file": "Beans_in_the_Garden.pdf",
+            "page": 1,
+            "text": "Revised April 2020 Summary Beans in the Garden Dan Drost, Vegetable Specialist All beans require full sun and fertile, well-drained soil for maximum yield. Incorporate some organic matter and a complete fertilizer into the soil before planting. When soils are above 60ºF, space rows 18-24 inches apart and plant seeds 1 inch deep and 2-3 inches apart in the row. Plant beans every 14-21 days until mid-July for a continuous crop throughout the growing season. Beans require regular watering particularly at flowering, so maintain soils near field capacity. Water stress will reduce yields and pod quality. Organic mulches help conserve water, supply extra nutrients and reduce the need for weeding. Control insect and diseases if they occur. Harvest when pods are plump and full but before seeds develop. For dry beans delay harvest until pods are yellow and dry. Use fresh beans immediately for best quality. Recommended Varieties There are"
+          },
+          {
+            "file": "Beans_in_the_Garden.pdf",
+            "page": 3,
+            "text": "person for canning or freezing. With dry beans expect about 20-25 lbs. of seed per 100 feet of row. Nutrition Fresh bean pods are high in fiber, low in calories, and a good source of vitamin C. Dry bean seeds are excellent sources of protein, phosphorus, iron, vitamin B1, fiber, and have very low levels of cholesterol. Frequently Asked Questions I often have problems getting my beans to emerge in the garden. Beans generally germinate and emerge well regardless of garden conditions. If you plant when soils are below 60ºF, germination is greatly reduced. In heavy clay soils, crusting may be a problem which affects emergence, so pay attention to the seed planting depth. Finally, older seed or poorly stored seed may not germinate and emerge as expected. Why are the flowers falling off my plants? Plants may have been water or heat stressed just prior to or after the"
+          }
+        ]
+      },
+      "without_rag": {
+        "answer": "ten inches",
+        "relevance": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "groundedness": null,
+        "overall": 2.33,
+        "rating": "Incorrect",
+        "rationale": "Directly answers the depth question but gives ten inches instead of one inch."
+      }
+    },
+    {
+      "question": "How many days after sowing do radish roots generally mature?",
+      "with_rag": {
+        "answer": "25-45 days",
+        "relevance": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "groundedness": 5,
+        "overall": 5.0,
+        "rating": "Correct",
+        "rationale": "Matches the guide's 25-45 day maturity range and is supported by the retrieved radish page.",
+        "retrieved_passages": [
+          {
+            "file": "Radishes_In_The_Garden.pdf",
+            "page": 2,
+            "text": "feed on seedlings. Adults chew tiny holes in cotyledons and leaves. Feeding injury reduces plant stands or may kill seedlings. Control with chemicals at seeding or after seedlings have emerged from the soil. Use floating row covers to exclude pests. Disease Symptom Control Root Rots Fungal diseases that cause decay and rotting of the root. May affect plant stands. Use crop rotation, improve soil drainage, and apply seed treatment to provide effective control. Harvesting and Storage Radishes can be harvested when the roots reach full size. Generally roots are mature 25-45 days from seeding depending on variety. Pull up plants by the tops and trim off leaves. Wash and store in plastic bags in a refrigerator for 2-4 weeks. Radishes should be harvested before heavy frosts or freezes. Productivity Plant 3-5 feet of row per person for fresh use. Expect about 10 bunches of radishes per 10 linear feet of"
+          },
+          {
+            "file": "Radishes_In_The_Garden.pdf",
+            "page": 1,
+            "text": "If you fertilize with compost, apply only 1 inch of well-composted organic matter per 100 square feet of garden area. Plants: Radishes are always grown from seed. Radishes can be sown after soils reach 40ºF. Seeds germinate best at 55-75ºF and require 5-10 days to emerge. Seeds should be planted ½ inch deep. Maintain a uniform and moist soil surface to ensure good plant stands. Planting and Spacing: Radishes grow best when temperatures do not exceed 80ºF. Plant radishes at 10 day intervals to maintain a steady supply throughout the year. Fall plantings should start in mid- to late August to avoid summer heat. Thin closely spaced plants to encourage good root size. Radishes should be thinned to 1-2 inches between plants in the row with rows 10-12 inches apart. High summer temperatures trigger flower stalk development in many varieties. Hot weather also causes bitterness, increases “hot” flavors and causes"
+          },
+          {
+            "file": "Radishes_In_The_Garden.pdf",
+            "page": 2,
+            "text": "should be harvested before heavy frosts or freezes. Productivity Plant 3-5 feet of row per person for fresh use. Expect about 10 bunches of radishes per 10 linear feet of planted row. Nutrition The popular red radish is low in calories with an abundance of flavor and crunch. A 1/2 cup serving of radishes (about 12 medium) provides plenty of potassium, vitamin C, folate and fiber. Winter radishes such as daikon have similar nutrients. Frequently Asked Questions Q. What causes radishes to crack and split? Old radishes will generally split, so harvest them when they are younger. A heavy application of water after a dry period will also cause mature roots to split. Q. Why do my radishes grow all tops but no roots? There are several reasons for this problem. First, when planted too thickly and not thinned properly, plants fail to grow sizable roots. Second, when temperatures are"
+          }
+        ]
+      },
+      "without_rag": {
+        "answer": "a week",
+        "relevance": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "groundedness": null,
+        "overall": 2.33,
+        "rating": "Incorrect",
+        "rationale": "Gives a time but it does not match the 25-45 day range."
+      }
+    },
+    {
+      "question": "What soil drainage conditions do pepper plants need?",
+      "with_rag": {
+        "answer": "well-drained",
+        "relevance": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "groundedness": 5,
+        "overall": 5.0,
+        "rating": "Correct",
+        "rationale": "Directly states the drainage condition and is supported by the pepper guide.",
+        "retrieved_passages": [
+          {
+            "file": "Peppers_in_the_Garden.pdf",
+            "page": 1,
+            "text": "Revised April 2020 HG/2005-12pr Peppers in the Garden Dan Drost, Vegetable Specialist Summary Peppers prefer a sunny location, long growing season, and fertile, well-drained soil for best yields. Plant pepper seeds directly in the garden 10-14 days before the last frost date. For earlier maturity, transplant peppers through black plastic mulch. Use row covers or hot caps to protect the plants when transplanting before the frost-free period. Side dress with additional nitrogen fertilizer to help grow a large plant. Irrigation should be deep and infrequent. Plastic and organic mulches help conserve water and reduce weeding. Do not apply organic mulches until soils have warmed to 75ºF. Control insect and diseases throughout the year. Harvest peppers when the fruits are fully colored but still firm. At the end of the season, gather all mature green and slightly colored fruits and store at 55ºF. Varieties Peppers can be categorized by maturity class"
+          },
+          {
+            "file": "Peppers_in_the_Garden.pdf",
+            "page": 2,
+            "text": "Planting and Spacing: Peppers should be transplanted when soils are 60ºF or after all frost danger has passed. Seed can be planted in the garden 2 weeks before the last frost. Plant 4-6 pepper seeds ½ inch deep and 18 inches apart in the row. After the seedlings have two leaves, thin to a single plant Transplants should be planted 18 inches apart in row, with rows 18-24 inches apart. Transplants that are stocky, dark green, have 6-9 leaves and are 5-8 inches tall, grow most rapidly. Transplants with flowers or fruits establish slowly and yield poorly so remove them before planting. Mulch: Black plastic mulch warms the soil, conserves water, and helps control weeds. Plastic mulches allow earlier planting and maturity, especially with transplants. After amending the soil with compost or fertilizer, lay the plastic, secure the edges with soil, and cut holes for the seeds or transplants. To"
+          },
+          {
+            "file": "Peppers_in_the_Garden.pdf",
+            "page": 2,
+            "text": "air temperatures. Row covers enhance growth and earliness. Peppers grown under row covers require ventilation when air temperatures exceed 80ºF. High temperatures during flower development and early fruit growth can cause flower and fruit abortion. Remove covers when weather has stabilized. Irrigation: Water peppers deeply and infrequently, applying 1-2 inches per week. Use drip irrigation if possible. Mulch around the plant will help conserve soil moisture and reduce weed growth. Irrigate so that moisture goes deeply into the soil. Irregular watering (over or under) can cause flower drop or blossom-end rot, a dark leathery spot on the bottom of the fruit. Fertilizer: Avoid over-fertilizing peppers which encourages excessive foliage growth and delays fruit set and maturity. Side dress each plant with 1/4 tablespoon of (21-0-0) fertilizer, 4 and 8 weeks after transplanting. Place the fertilizer 6 inches to the side of the plant and irrigate it into the soil. Problems"
+          }
+        ]
+      },
+      "without_rag": {
+        "answer": "a sandy or sandy soil",
+        "relevance": 2,
+        "correctness": 1,
+        "completeness": 1,
+        "groundedness": null,
+        "overall": 1.33,
+        "rating": "Incorrect",
+        "rationale": "Discusses soil texture but does not answer the drainage requirement."
+      }
+    },
+    {
+      "question": "How many weeks before the last spring frost should spinach seeds be planted?",
+      "with_rag": {
+        "answer": "3-4 weeks earlier",
+        "relevance": 4,
+        "correctness": 3,
+        "completeness": 2,
+        "groundedness": 4,
+        "overall": 3.0,
+        "rating": "Partial",
+        "rationale": "It reflects the guide's note that seeded spinach can be planted 3-4 weeks before transplants, but it does not state the reference's direct 2-3 week timing before last frost.",
+        "retrieved_passages": [
+          {
+            "file": "Spinach_in_the_Garden.pdf",
+            "page": 1,
+            "text": "grows best when temperatures do not exceed 75F. Temperatures down to 32F do not seriously damage young plants. Transplants should be planted near the last frost-free date for the growing area. Seeded spinach may be planted 3-4 weeks earlier. High summer temperatures reduce growth, decrease quality, and cause the plants to flower and the leaves to develop bitter or off- flavors. For fall spinach, select early maturing cultivars and plant 50-75 days before the anticipated maturity date. The maturity date should be about 1-2 weeks after the anticipated first fall frost for your growing area. Plants can be left in"
+          },
+          {
+            "file": "Spinach_in_the_Garden.pdf",
+            "page": 2,
+            "text": "the garden after light frosts. Spinach will easily over-winter for an early spring crop if the plant has 4-5 true leaves formed late in the year. When over-wintering spinach, mulch the plants heavily and remove the mulch after the snow melts in the spring. Water: Water spinach regularly supplying 1-2 inches per week. Water requirements depend on soil type and temperatures. Mulch around the plant also helps conserve soil moisture and reduce weed growth. Moisture fluctuations will cause leaves to become tough, slow leaf development, and contribute to off-flavors. Fertilization: Apply ¼ cup per 10 foot of row of a nitrogen-based fertilizer (21-0-0) 4 weeks after transplanting or at thinning to encourage rapid plant growth. Place the fertilizer to the side of the plants and irrigate it into the soil. Mulches and Row Covers: Use fabric covers to protect seedlings and transplants from frost. Organic mulches help cool the soil"
+          },
+          {
+            "file": "Spinach_in_the_Garden.pdf",
+            "page": 1,
+            "text": "seed can be sown after soils reach 40F. Seeds germinate best at 55-65F and require 7-10 days to emerge. Temperatures above 80F reduce seed germination. Seeds should be planted ½ inch deep. Thin stands when plants have 3-4 true leaves. Plants removed at thinning can be transplanted to adjacent areas if some roots are maintained. Thinned plants can also be eaten. Transplants provide an earlier harvest. Transplants should have 4-6 mature leaves and a well-developed root system before planting out. Generally 5-6 weeks are required to grow transplants to this size. Planting and Spacing: Seeded or transplanted spinach should be spaced 3 inches between plants in the row with rows 12 inches apart. Dense plantings will reduce weed pressure. Spinach grows best when temperatures do not exceed 75F. Temperatures down to 32F do not seriously damage young plants. Transplants should be planted near the last frost-free date for the growing"
+          }
+        ]
+      },
+      "without_rag": {
+        "answer": "three weeks",
+        "relevance": 5,
+        "correctness": 5,
+        "completeness": 4,
+        "groundedness": null,
+        "overall": 4.67,
+        "rating": "Correct",
+        "rationale": "Three weeks falls within the guide's 2-3 week spring planting recommendation."
+      }
+    }
+  ],
+  "summary": {
+    "with_rag": {
+      "relevance": 4.9,
+      "correctness": 3.6,
+      "completeness": 3.2,
+      "overall": 3.9,
+      "groundedness": 3.9,
+      "correct": 5,
+      "partial": 3,
+      "incorrect": 2
+    },
+    "without_rag": {
+      "relevance": 3.7,
+      "correctness": 1.4,
+      "completeness": 1.3,
+      "overall": 2.13,
+      "groundedness": null,
+      "correct": 1,
+      "partial": 0,
+      "incorrect": 9
+    }
+  }
+}
