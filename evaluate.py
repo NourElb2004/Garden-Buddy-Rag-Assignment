@@ -7,9 +7,6 @@ import re
 from collections import Counter
 from pathlib import Path
 
-from garden_rag import generate_answer, search
-
-
 ROOT = Path(__file__).parent
 TOP_K = 3
 RESULTS_PATH = ROOT / "evaluation_results.json"
@@ -194,13 +191,13 @@ def write_judge_matrix(results, output_path):
             writer.writerow(matrix_row)
 
 
-def write_score_matrices(results):
+def write_score_matrices(results, output_dir):
     score_fields = ["question"] + [
         f"{prefix}_{metric}"
         for prefix in ("rag", "no_rag")
         for metric in ("token_precision", "token_recall", "token_f1")
     ]
-    with (ROOT / "evaluation_auto_score_matrix.csv").open("w", newline="", encoding="utf-8-sig") as file:
+    with (output_dir / "evaluation_auto_score_matrix.csv").open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.DictWriter(file, fieldnames=score_fields)
         writer.writeheader()
         for row in results:
@@ -210,7 +207,7 @@ def write_score_matrices(results):
             writer.writerow(output)
 
     rating_fields = ["question", "rag_rating", "rag_overall", "rag_rationale", "no_rag_rating", "no_rag_overall", "no_rag_rationale"]
-    with (ROOT / "evaluation_rating_matrix.csv").open("w", newline="", encoding="utf-8-sig") as file:
+    with (output_dir / "evaluation_rating_matrix.csv").open("w", newline="", encoding="utf-8-sig") as file:
         writer = csv.DictWriter(file, fieldnames=rating_fields)
         writer.writeheader()
         for row in results:
@@ -225,14 +222,20 @@ def write_score_matrices(results):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--top-k", type=int, default=TOP_K, help="Retrieved passages per RAG question")
-    parser.add_argument(
+    run_mode = parser.add_mutually_exclusive_group()
+    run_mode.add_argument("--top-k", type=int, help=f"Retrieved passages per RAG question (default: {TOP_K})")
+    run_mode.add_argument(
         "--reuse",
         action="store_true",
         help="Summarize the saved answers and GPT-6 judgments without regenerating answers",
     )
+    parser.add_argument(
+        "--output-dir", type=Path, default=ROOT,
+        help="Folder for generated reports (default: the project folder)",
+    )
     args = parser.parse_args()
-    if args.top_k < 1:
+    top_k = TOP_K if args.top_k is None else args.top_k
+    if top_k < 1:
         parser.error("--top-k must be at least 1")
 
     judge_data, reviews = load_judge_reviews()
@@ -240,6 +243,8 @@ def main():
         if not RESULTS_PATH.exists():
             parser.error("--reuse requires an existing evaluation_results.json")
         previous = json.loads(RESULTS_PATH.read_text(encoding="utf-8"))
+        top_k = previous["methodology"]["top_k"]
+        min_context_similarity = previous["methodology"].get("min_context_similarity")
         previous_by_question = {row["question"]: row for row in previous["results"]}
         answer_rows = []
         for item in QUESTIONS:
@@ -255,17 +260,20 @@ def main():
                 }
             )
     else:
+        from garden_rag import MIN_CONTEXT_SIMILARITY, answer_question, generate_answer
+
+        min_context_similarity = MIN_CONTEXT_SIMILARITY
         answer_rows = []
         for number, item in enumerate(QUESTIONS, start=1):
             question = item["question"]
             print(f"Question {number}/{len(QUESTIONS)}: {question}", flush=True)
-            passages = search(question, top_k=args.top_k)
+            rag_answer, passages = answer_question(question, top_k=top_k)
             answer_rows.append(
                 {
                     "question": question,
                     "reference_answer": item["reference"],
                     "reference_source": {"file": item["source"], "page": item["page"]},
-                    "with_rag": generate_answer(question, passages),
+                    "with_rag": rag_answer,
                     "without_rag": generate_answer(question),
                     "sources": [
                         {
@@ -300,7 +308,7 @@ def main():
     payload = {
         "methodology": {
             "question_count": len(QUESTIONS),
-            "top_k": args.top_k,
+            "top_k": top_k,
             "answer_model": "google/flan-t5-base",
             "judge_model": judge_data["judge_model"],
             "judge_method": judge_data["judge_type"],
@@ -310,16 +318,22 @@ def main():
         "summary": summary,
         "results": results,
     }
-    RESULTS_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    write_judge_matrix(results, ROOT / "evaluation_llm_judge_matrix.csv")
-    write_score_matrices(results)
-    (ROOT / "evaluation_summary.json").write_text(
+    if min_context_similarity is not None:
+        payload["methodology"]["min_context_similarity"] = min_context_similarity
+    output_dir = args.output_dir.resolve()
+    output_dir.mkdir(parents=True, exist_ok=True)
+    results_path = output_dir / RESULTS_PATH.name
+    judge_matrix = output_dir / "evaluation_llm_judge_matrix.csv"
+    results_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_judge_matrix(results, judge_matrix)
+    write_score_matrices(results, output_dir)
+    (output_dir / "evaluation_summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    print(f"Results and matching GPT-6 judgments: {RESULTS_PATH}")
-    print(f"GPT-6 judge matrix: {ROOT / 'evaluation_llm_judge_matrix.csv'}")
-    print(f"Automatic score matrix: {ROOT / 'evaluation_auto_score_matrix.csv'}")
-    print(f"Rating matrix: {ROOT / 'evaluation_rating_matrix.csv'}")
+    print(f"Results and matching GPT-6 judgments: {results_path}")
+    print(f"GPT-6 judge matrix: {judge_matrix}")
+    print(f"Automatic score matrix: {output_dir / 'evaluation_auto_score_matrix.csv'}")
+    print(f"Rating matrix: {output_dir / 'evaluation_rating_matrix.csv'}")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
 
 

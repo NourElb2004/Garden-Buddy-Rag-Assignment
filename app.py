@@ -2,7 +2,7 @@
 
 import streamlit as st
 
-from garden_rag import generate_answer, search
+from garden_rag import answer_question
 
 
 st.set_page_config(
@@ -201,9 +201,7 @@ with st.sidebar:
     use_rag = answer_mode == "Provided garden guides (RAG)"
     top_k = 3
     if use_rag:
-        top_k = st.slider("Sources per answer", min_value=1, max_value=5, value=3)
-        st.caption("More sources can add context, but may include less relevant passages.")
-    if use_rag:
+        top_k = st.slider("Maximum passages per answer", min_value=1, max_value=5, value=3)
         st.info("Planting dates and climate advice in these guides reflect Utah conditions.")
     else:
         st.info("No garden-guide documents are used in this mode. Check advice against your local growing conditions.")
@@ -272,17 +270,12 @@ if prompt:
                 mode_label = "Model's pretrained knowledge (no RAG)"
 
             with st.spinner(spinner_text):
-                if use_rag:
-                    results = search(prompt, top_k=top_k)
-                    answer = generate_answer(prompt, results)
-                else:
-                    results = None
-                    answer = generate_answer(prompt)
+                answer, results = answer_question(prompt, top_k=top_k, use_rag=use_rag)
 
             st.markdown(answer)
             st.caption(f"Answer mode: {mode_label}")
             sources = []
-            if results is not None:
+            if results:
                 sources = [
                     {
                         "source": chunk["source"],

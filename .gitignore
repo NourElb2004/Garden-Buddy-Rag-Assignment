@@ -1,0 +1,7 @@
+.venv/
+.venv-win/
+.venv-local/
+evaluation_runs/
+__pycache__/
+index/
+.DS_Store

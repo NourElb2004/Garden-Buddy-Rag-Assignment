@@ -1,5 +1,5 @@
-numpy
-pypdf
-sentence-transformers
-transformers
-streamlit
+numpy==1.26.4
+pypdf==7.2.0
+sentence-transformers==5.1.2
+transformers==4.57.3
+streamlit==1.44.1

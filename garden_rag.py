@@ -5,11 +5,9 @@ import json
 import re
 from functools import lru_cache
 from pathlib import Path
+from unicodedata import normalize
 
 import numpy as np
-from pypdf import PdfReader
-from sentence_transformers import SentenceTransformer
-from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
 PDF_FOLDER = Path(__file__).parent / "USU_Gardening_Expanded_Guides" / "PDFs"
 INDEX_FOLDER = Path(__file__).parent / "index"
@@ -17,16 +15,23 @@ MODEL_NAME = "sentence-transformers/all-MiniLM-L6-v2"
 ANSWER_MODEL = "google/flan-t5-base"
 CHUNK_SIZE = 150  # words
 OVERLAP = 30  # words shared between consecutive chunks on the same page to preserve context
+MIN_CONTEXT_SIMILARITY = 0.35
+NO_CONTEXT_ANSWER = "I couldn't find enough relevant information in the gardening guides to answer that question."
+
 
 @lru_cache(maxsize=1)
 def embedding_model():
     """Load and cache the sentence embedding model."""
+    from sentence_transformers import SentenceTransformer
+
     return SentenceTransformer(MODEL_NAME)
 
 
 @lru_cache(maxsize=1)
 def answer_model():
     """Load and cache the answer model and its tokenizer."""
+    from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
+
     return (
         AutoTokenizer.from_pretrained(ANSWER_MODEL),
         AutoModelForSeq2SeqLM.from_pretrained(ANSWER_MODEL),
@@ -35,6 +40,8 @@ def answer_model():
 
 def load_chunks(pdf_folder):
     """Extract readable text, keeping the PDF name and page for each chunk."""
+    from pypdf import PdfReader
+
     chunks = []
     pdf_files = sorted(pdf_folder.glob("*.pdf"))
     if not pdf_files:
@@ -65,6 +72,7 @@ def load_chunks(pdf_folder):
         raise ValueError("No readable text found in the PDFs.")
     return chunks
 
+
 def build_index():
     """Create embeddings once and save them alongside the source passages."""
     chunks = load_chunks(PDF_FOLDER)
@@ -89,7 +97,6 @@ def search(question, top_k=3):
     if top_k < 1:
         raise ValueError("Top-K must be at least 1.")
     try:
-        # load only regular array data and not use Python’s pickle format
         embeddings = np.load(INDEX_FOLDER / "embeddings.npy", allow_pickle=False)
         with (INDEX_FOLDER / "chunks.json").open(encoding="utf-8") as file:
             chunks = json.load(file)
@@ -97,26 +104,39 @@ def search(question, top_k=3):
         raise FileNotFoundError("Index not found. Run: python garden_rag.py index") from error
     if embeddings.ndim != 2 or len(embeddings) != len(chunks) or not chunks:
         raise ValueError("The index is invalid. Rebuild it with: python garden_rag.py index")
-    # Covert Question input into embedding vector 
     model = embedding_model()
     question_vector = model.encode(question, convert_to_numpy=True)
     # cosine(A, B) = (A dot B) / (length(A) * length(B))
-    # multiplies each chunk’s length by the question vector’s length
     denominator = np.linalg.norm(embeddings, axis=1) * np.linalg.norm(question_vector)
     scores = np.divide(
-        # dot product
         embeddings @ question_vector,
         denominator,
         out=np.zeros(len(embeddings), dtype=float),
         where=denominator != 0,
     )
-    # Get the indices of the top_k highest scores in descending order
     best_indices = np.argsort(scores)[::-1][:top_k]
     return [(chunks[index], float(scores[index])) for index in best_indices]
 
 
+def retrieve_context(question, top_k=3):
+    """Return up to Top-K passages that meet the minimum similarity for RAG."""
+    return [
+        (chunk, score)
+        for chunk, score in search(question, top_k)
+        if score >= MIN_CONTEXT_SIMILARITY
+    ]
+
+
+def normalize_fractions(text):
+    """Use ASCII fractions and keep the whole number in a mixed fraction separate."""
+    text = re.sub(r"(?<=\d)(?=[¼½¾⅐-⅟↉])", " ", text)
+    text = re.sub(r"[¼½¾⅐-⅟↉]", lambda match: normalize("NFKC", match[0]), text)
+    return text.replace("⁄", "/")
+
+
 def make_prompt(question, results, tokenizer):
     """Build the prompt and return the exact context passages included in it."""
+    question = normalize_fractions(question)
     if results is None:
         return f"Answer the question.\nQuestion: {question}\nAnswer:", []
     if not results:
@@ -131,7 +151,8 @@ def make_prompt(question, results, tokenizer):
     tokens_per_chunk = (available - len(results) * 2) // len(results)
     passages = []
     for chunk, _ in results:
-        tokens = tokenizer.encode(chunk["text"], add_special_tokens=False)[:tokens_per_chunk]
+        text = normalize_fractions(chunk["text"])
+        tokens = tokenizer.encode(text, add_special_tokens=False)[:tokens_per_chunk]
         passages.append(tokenizer.decode(tokens, skip_special_tokens=True))
     prompt = prefix + "\n\n".join(passages) + suffix
     if len(tokenizer.encode(prompt, add_special_tokens=True)) > 512:
@@ -147,6 +168,21 @@ def generate_answer(question, results=None):
     output = model.generate(**inputs, max_new_tokens=128)
     return tokenizer.decode(output[0], skip_special_tokens=True)
 
+
+def answer_question(question, top_k=3, *, use_rag=True):
+    """Return the answer and passages to show for the selected mode."""
+    results = retrieve_context(question, top_k) if use_rag else None
+    if use_rag and not results:
+        return NO_CONTEXT_ANSWER, []
+
+    answer = generate_answer(question, results)
+    if use_rag and answer.casefold().strip(" .!?") in (
+        "i don't know",
+        "not enough information",
+        "insufficient information",
+    ):
+        return NO_CONTEXT_ANSWER, []
+    return answer, results or []
 
 
 def main():
@@ -169,11 +205,10 @@ def main():
             print(f"\n{rank}. {chunk['source']} | page {chunk['page']} | similarity: {score:.3f}")
             print(chunk["text"])
     else:
-        results = None if args.no_rag else search(args.question, args.top_k)
-        print("\nGenerating answer (the model downloads on first use)...")
-        answer = generate_answer(args.question, results)
+        print("\nProcessing question (models may download on first use)...")
+        answer, results = answer_question(args.question, args.top_k, use_rag=not args.no_rag)
         print(f"\nAnswer: {answer}")
-        if results is not None:
+        if results:
             print("\nRetrieved sources:")
             for chunk, score in results:
                 print(f"- {chunk['source']}, page {chunk['page']} (similarity: {score:.3f})")
